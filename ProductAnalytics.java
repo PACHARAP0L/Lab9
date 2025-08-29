@@ -1,6 +1,6 @@
-import java.util.ArrayList;
+
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.stream.*;
 
 public class ProductAnalytics {
     private List<Product> productCatalog;
@@ -16,8 +16,8 @@ public class ProductAnalytics {
      */
     public List<Product> findProductsByCategory(String category) {
         return productCatalog.stream()
-        .filter(p -> p.category().equalsIgnoreCase(category))
-        .collect(Collectors.toList()); // TODO: แก้ไขเพื่อใช้ Collector.of(Collect)
+        .filter(p -> p.category().equals(category))
+        .collect(Collectors.toList());
     }
 
     /**
@@ -28,13 +28,6 @@ public class ProductAnalytics {
         .filter(p -> p.price() < maxPrice)
         .map(p -> p.name())
         .collect(Collectors.toList());
-        // List<String> results = new ArrayList<>();
-        // for (Product p : productCatalog) {
-        //     if (p.price() < maxPrice) {
-        //         results.add(p.name());
-        //     }
-        // }
-        // return results;
     }
 
     /**
@@ -42,15 +35,10 @@ public class ProductAnalytics {
      */
     public double calculateTotalStockValueForCategory(String category) {
         return productCatalog.stream()
-        .filter(p -> p.category().equalsIgnoreCase(category))
-        .mapToDouble(p -> p.price() * p.stock())
-        .sum();
-        // for (Product p : productCatalog) {
-        //     if (p.category().equalsIgnoreCase(category)) {
-        //         totalValue += p.price() * p.stock();
-        //     }
-        // }
-        // return totalValue;
+        .filter(p -> p.category().equals(category))
+        .mapToDouble(p -> p.price()*p.stock())
+        .reduce(0.0,(sum,value)-> sum+value);
+
     }
 
     /**
@@ -58,12 +46,7 @@ public class ProductAnalytics {
      */
     public boolean hasProductOutOfStock() {
         return productCatalog.stream()
-        .anyMatch(p -> p.stock() == 0);
-        // for (Product p : productCatalog) {
-        //     if (p.stock() == 0) {
-        //         return true;
-        //     }
-        // }
-        // return false;
+        .filter(p -> p.stock()==0)
+        .count()>0;
     }
 }
